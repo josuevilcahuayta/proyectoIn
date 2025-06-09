@@ -19,35 +19,32 @@ public class Producto {
     @Column(nullable = false)
     private String descripcion;
 
-    @Column(nullable = false)
-    private String categoria; // Nuevo campo
-
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private GeneroProducto genero; // Nuevo campo
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private TallaProducto talla; // Nuevo campo
+    private CategoriaProducto categoria;
 
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal precio;
 
     @Column(precision = 5, scale = 2)
-    private BigDecimal descuento = BigDecimal.ZERO; // Descuento en porcentaje (ej. 10.00 para 10%)
+    private BigDecimal descuento = BigDecimal.ZERO;
 
     @Column(nullable = false)
-    private int stock; // Nuevo campo
+    private int stock;
 
     @Column(nullable = false)
-    private boolean disponible = true; // Nuevo campo, por defecto disponible
+    private boolean disponible = true;
 
     @Column(nullable = false)
-    private boolean promocion = false; // Nuevo campo, por defecto sin promoción
+    private boolean promocion = false;
 
-    private String imagenUrl; // URL de la imagen del producto
+    private String imagenUrl;
 
-    private String tela; // Nuevo campo
+    @Column(nullable = false)
+    private String marca;
+
+    @Column(nullable = false)
+    private String unidadMedida; // kg, litros, unidades, etc.
 
     @OneToMany(mappedBy = "producto")
     private List<Carrito> carritos;
@@ -55,38 +52,49 @@ public class Producto {
     @OneToMany(mappedBy = "producto")
     private List<DetalleVenta> detallesVenta;
 
-    // Enums para Género y Talla
-    public enum GeneroProducto {
-        hombre,
-        mujer,
-        niño,
-        niña
-    }
+    public enum CategoriaProducto {
+        HIGIENE_PERSONAL("Higiene y cuidado personal"),
+        LIMPIEZA_HOGAR("Limpieza del hogar"),
+        SNACKS_GOLOSINAS("Snacks y golosinas"),
+        BEBES_MATERNIDAD("Bebés y maternidad"),
+        ELECTRONICA("Electrónica y accesorios"),
+        ROPA_ACCESORIOS("Ropa y accesorios"),
+        BELLEZA("Belleza"),
+        COCINA_HOGAR("Cocina y hogar"),
+        BEBIDAS("Bebidas"),
+        ABARROTES("Abarrotes básicos"),
+        TECNOLOGIA("Tecnología básica"),
+        MANUALIDADES("Manualidades y arte");
 
-    public enum TallaProducto {
-        S,
-        M,
-        L,
-        XL
+        private final String descripcion;
+
+        CategoriaProducto(String descripcion) {
+            this.descripcion = descripcion;
+        }
+
+        public String getDescripcion() {
+            return descripcion;
+        }
     }
 
     // Constructores
     public Producto() {
     }
 
-    public Producto(String nombre, String descripcion, String categoria, GeneroProducto genero, TallaProducto talla, BigDecimal precio, BigDecimal descuento, int stock, boolean disponible, boolean promocion, String imagenUrl, String tela) {
+    public Producto(String nombre, String descripcion, CategoriaProducto categoria, BigDecimal precio, 
+                   BigDecimal descuento, int stock, boolean disponible, boolean promocion, 
+                   String imagenUrl, String marca, String unidadMedida) {
         this.nombre = nombre;
         this.descripcion = descripcion;
         this.categoria = categoria;
-        this.genero = genero;
-        this.talla = talla;
         this.precio = precio;
         this.descuento = descuento;
         this.stock = stock;
         this.disponible = disponible;
         this.promocion = promocion;
         this.imagenUrl = imagenUrl;
-        this.tela = tela;
+        this.marca = marca;
+        this.unidadMedida = unidadMedida;
     }
 
     // Getters y setters
@@ -114,28 +122,12 @@ public class Producto {
         this.descripcion = descripcion;
     }
 
-    public String getCategoria() {
+    public CategoriaProducto getCategoria() {
         return categoria;
     }
 
-    public void setCategoria(String categoria) {
+    public void setCategoria(CategoriaProducto categoria) {
         this.categoria = categoria;
-    }
-
-    public GeneroProducto getGenero() {
-        return genero;
-    }
-
-    public void setGenero(GeneroProducto genero) {
-        this.genero = genero;
-    }
-
-    public TallaProducto getTalla() {
-        return talla;
-    }
-
-    public void setTalla(TallaProducto talla) {
-        this.talla = talla;
     }
 
     public BigDecimal getPrecio() {
@@ -170,7 +162,7 @@ public class Producto {
         this.disponible = disponible;
     }
 
-    public boolean getPromocion() { // Cambiado a getPromocion para consistencia con isPromocion
+    public boolean getPromocion() {
         return promocion;
     }
 
@@ -186,12 +178,20 @@ public class Producto {
         this.imagenUrl = imagenUrl;
     }
 
-    public String getTela() {
-        return tela;
+    public String getMarca() {
+        return marca;
     }
 
-    public void setTela(String tela) {
-        this.tela = tela;
+    public void setMarca(String marca) {
+        this.marca = marca;
+    }
+
+    public String getUnidadMedida() {
+        return unidadMedida;
+    }
+
+    public void setUnidadMedida(String unidadMedida) {
+        this.unidadMedida = unidadMedida;
     }
 
     public List<Carrito> getCarritos() {
@@ -216,16 +216,15 @@ public class Producto {
                "id=" + id +
                ", nombre='" + nombre + '\'' +
                ", descripcion='" + descripcion + '\'' +
-               ", categoria='" + categoria + '\'' +
-               ", genero=" + genero +
-               ", talla=" + talla +
+               ", categoria=" + categoria +
                ", precio=" + precio +
                ", descuento=" + descuento +
                ", stock=" + stock +
                ", disponible=" + disponible +
                ", promocion=" + promocion +
                ", imagenUrl='" + imagenUrl + '\'' +
-               ", tela='" + tela + '\'' +
+               ", marca='" + marca + '\'' +
+               ", unidadMedida='" + unidadMedida + '\'' +
                '}';
     }
 }

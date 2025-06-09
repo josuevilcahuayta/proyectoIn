@@ -46,7 +46,7 @@
             </div>
 
             <div class="space-y-4 mb-8 text-left">
-                <p class="text-lg text-gray-700"><strong>Monto Total:</strong> <span class="text-blue-700 font-bold" th:text="${#numbers.formatCurrency(totalPagar)}">$0.00</span></p>
+                <p class="text-lg text-gray-700"><strong>Monto Total:</strong> <span class="text-blue-700 font-bold" th:text="'S/ ' + ${#numbers.formatDecimal(totalPagar, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span></p>
                 <p class="text-lg text-gray-700"><strong>Método de Pago:</strong> <span class="font-medium" th:text="${metodoPago}"></span></p>
                 <p class="text-lg text-gray-700"><strong>Número de Boleta:</strong> <span class="font-medium" th:text="${numeroBoleta}"></span></p>
             </div>

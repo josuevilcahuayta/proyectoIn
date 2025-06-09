@@ -93,9 +93,9 @@
 
                     <div class="flex items-baseline mb-3">
                         <span th:if="${producto.descuento > 0}" class="text-red-500 font-bold text-lg mr-2"
-                              th:text="${#numbers.formatCurrency(producto.precio * (1 - producto.descuento/100))}">$XX.XX</span>
+                              th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                         <span th:classappend="${producto.descuento > 0 ? 'line-through text-gray-500 text-sm' : 'text-blue-700 font-bold text-xl'}"
-                              th:text="${#numbers.formatCurrency(producto.precio)}">$XX.XX</span>
+                              th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                         <span th:if="${producto.descuento > 0}" class="ml-2 bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"
                               th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">XX% OFF</span>
                     </div>
@@ -180,18 +180,18 @@
 
             if (descuento > 0) {
                 const precioConDescuento = precio * (1 - descuento / 100);
-                precioDescuentoSpan.innerText = `$${precioConDescuento.toFixed(2)}`;
+                precioDescuentoSpan.innerText = `S/ ${precioConDescuento.toFixed(2)}`;
                 precioDescuentoSpan.classList.remove('hidden');
                 precioOriginalSpan.classList.add('line-through', 'text-gray-500', 'text-lg');
                 precioOriginalSpan.classList.remove('text-blue-700', 'text-xl');
-                precioOriginalSpan.innerText = `$${precio.toFixed(2)}`;
+                precioOriginalSpan.innerText = `S/ ${precio.toFixed(2)}`;
                 descuentoBadge.innerText = `${descuento.toFixed(0)}% OFF`;
                 descuentoBadge.classList.remove('hidden');
             } else {
                 precioDescuentoSpan.classList.add('hidden');
                 precioOriginalSpan.classList.remove('line-through', 'text-gray-500', 'text-lg');
                 precioOriginalSpan.classList.add('text-blue-700', 'text-xl');
-                precioOriginalSpan.innerText = `$${precio.toFixed(2)}`;
+                precioOriginalSpan.innerText = `S/ ${precio.toFixed(2)}`;
                 descuentoBadge.classList.add('hidden');
             }
 

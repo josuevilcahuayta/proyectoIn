@@ -55,12 +55,12 @@
                          alt="Imagen del producto" class="w-24 h-24 object-cover object-center rounded-lg mr-4">
                     <div class="flex-grow">
                         <h4 class="text-lg font-semibold text-gray-800" th:text="${item.producto.nombre}">Nombre Producto</h4>
-                        <p class="text-gray-600 text-sm" th:text="${item.producto.categoria} + ' - ' + ${item.producto.genero} + ' - Talla: ' + ${item.producto.talla}">Categoría - Género - Talla</p>
+                        <p class="text-gray-600 text-sm" th:text="${item.producto.categoria.descripcion} + ' - ' + ${item.producto.marca} + ' - ' + ${item.producto.unidadMedida}">Categoría - Marca - Unidad</p>
                         <div class="flex items-baseline mt-1">
                             <span th:if="${item.producto.descuento > 0}" class="text-red-500 font-bold mr-2"
-                                  th:text="${#numbers.formatCurrency(item.producto.precio * (1 - item.producto.descuento/100))}">$XX.XX</span>
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio * (1 - item.producto.descuento/100), 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                             <span th:classappend="${item.producto.descuento > 0 ? 'line-through text-gray-500 text-sm' : 'text-blue-700 font-bold'}"
-                                  th:text="${#numbers.formatCurrency(item.producto.precio)}">$XX.XX</span>
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(item.producto.precio, 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                         </div>
                     </div>
                     <div class="flex items-center space-x-3">
@@ -85,15 +85,15 @@
                 <h3 class="text-2xl font-semibold text-gray-700 mb-6">Resumen del Pedido</h3>
                 <div class="flex justify-between text-lg text-gray-700 mb-2">
                     <span>Subtotal:</span>
-                    <span id="subtotal" th:text="${#numbers.formatCurrency(totalCarrito)}">$0.00</span>
+                    <span id="subtotal" th:text="'S/ ' + ${#numbers.formatDecimal(totalCarrito, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span>
                 </div>
                 <div class="flex justify-between text-lg text-gray-700 mb-4">
                     <span>Descuento:</span>
-                    <span id="descuento" th:text="${#numbers.formatCurrency(totalDescuento)}">$0.00</span>
+                    <span id="descuento" th:text="'S/ ' + ${#numbers.formatDecimal(totalDescuento, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span>
                 </div>
                 <div class="flex justify-between text-2xl font-bold text-gray-800 border-t-2 border-gray-200 pt-4 mt-4">
                     <span>Total a Pagar:</span>
-                    <span id="total-pagar" th:text="${#numbers.formatCurrency(totalConDescuento)}">$0.00</span>
+                    <span id="total-pagar" th:text="'S/ ' + ${#numbers.formatDecimal(totalConDescuento, 1, 'COMMA', 2, 'POINT')}">S/ 0.00</span>
                 </div>
 
                 <h4 class="text-xl font-semibold text-gray-700 mt-8 mb-4">Método de Pago</h4>
@@ -179,9 +179,9 @@
                 if (response.ok) {
                     const data = await response.json();
                     document.getElementById('qty-' + itemId).innerText = data.newQuantity;
-                    document.getElementById('subtotal').innerText = `$${data.newSubtotal.toFixed(2)}`;
-                    document.getElementById('descuento').innerText = `$${data.newDiscount.toFixed(2)}`;
-                    document.getElementById('total-pagar').innerText = `$${data.newTotal.toFixed(2)}`;
+                    document.getElementById('subtotal').innerText = `S/ ${data.newSubtotal.toFixed(2)}`;
+                    document.getElementById('descuento').innerText = `S/ ${data.newDiscount.toFixed(2)}`;
+                    document.getElementById('total-pagar').innerText = `S/ ${data.newTotal.toFixed(2)}`;
                     const carritoCountSpan = document.querySelector('nav .fa-shopping-cart + span');
                     if (carritoCountSpan) {
                         carritoCountSpan.innerText = data.carritoCount;
@@ -213,9 +213,9 @@
                 if (response.ok) {
                     const data = await response.json();
                     document.getElementById('item-' + itemId).remove(); // Eliminar el elemento de la vista
-                    document.getElementById('subtotal').innerText = `$${data.newSubtotal.toFixed(2)}`;
-                    document.getElementById('descuento').innerText = `$${data.newDiscount.toFixed(2)}`;
-                    document.getElementById('total-pagar').innerText = `$${data.newTotal.toFixed(2)}`;
+                    document.getElementById('subtotal').innerText = `S/ ${data.newSubtotal.toFixed(2)}`;
+                    document.getElementById('descuento').innerText = `S/ ${data.newDiscount.toFixed(2)}`;
+                    document.getElementById('total-pagar').innerText = `S/ ${data.newTotal.toFixed(2)}`;
                     const carritoCountSpan = document.querySelector('nav .fa-shopping-cart + span');
                     if (carritoCountSpan) {
                         carritoCountSpan.innerText = data.carritoCount;

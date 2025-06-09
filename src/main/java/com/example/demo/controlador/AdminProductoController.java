@@ -43,21 +43,10 @@ public class AdminProductoController {
      * @return Una respuesta JSON indicando éxito o fracaso.
      */
     @PostMapping("/productos/guardar")
-    @ResponseBody // Indica que el método devuelve directamente el cuerpo de la respuesta (JSON)
+    @ResponseBody
     public ResponseEntity<Map<String, Object>> guardarProducto(@RequestBody Producto producto) {
         Map<String, Object> response = new HashMap<>();
         try {
-            // Asegurarse de que los valores de los ENUMs se conviertan correctamente
-            // El JSON puede enviar "hombre" pero el Enum es GeneroProducto.hombre
-            if (producto.getGenero() != null) {
-                // Convertir el String del JSON a la instancia del Enum
-                producto.setGenero(Producto.GeneroProducto.valueOf(producto.getGenero().name().toLowerCase())); // CORREGIDO
-            }
-            if (producto.getTalla() != null) {
-                // Convertir el String del JSON a la instancia del Enum
-                producto.setTalla(Producto.TallaProducto.valueOf(producto.getTalla().name().toUpperCase())); // CORREGIDO
-            }
-
             productoService.saveProducto(producto);
             response.put("success", true);
             response.put("message", "Producto guardado exitosamente.");

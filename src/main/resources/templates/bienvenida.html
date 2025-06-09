@@ -104,9 +104,9 @@
                         <h3 class="text-xl font-semibold text-gray-800 mb-2" th:text="${producto.nombre}">Nombre Producto</h3>
                         <div class="flex items-baseline mb-3">
                             <span class="text-red-500 font-bold text-lg mr-2"
-                                  th:text="${#numbers.formatCurrency(producto.precio * (1 - producto.descuento/100))}">$XX.XX</span>
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                             <span class="line-through text-gray-500 text-sm"
-                                  th:text="${#numbers.formatCurrency(producto.precio)}">$YY.YY</span>
+                                  th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}">S/ YY.YY</span>
                             <span class="ml-2 bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"
                                   th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">XX% OFF</span>
                         </div>

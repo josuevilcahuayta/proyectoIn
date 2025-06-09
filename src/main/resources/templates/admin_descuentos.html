@@ -84,10 +84,10 @@
                                      alt="Imagen" class="w-12 h-12 object-cover rounded-md">
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900" th:text="${producto.nombre}"></td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#numbers.formatCurrency(producto.precio)}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '%'}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-blue-700 font-semibold"
-                                th:text="${#numbers.formatCurrency(producto.precio * (1 - producto.descuento/100))}"></td>
+                                th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 'COMMA', 2, 'POINT')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
                                 <span th:if="${producto.promocion}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800">Sí</span>
                                 <span th:unless="${producto.promocion}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800">No</span>

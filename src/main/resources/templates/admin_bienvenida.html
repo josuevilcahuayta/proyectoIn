@@ -98,7 +98,7 @@
                         <tr th:each="pago : ${ultimasVentas}">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${pago.id}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.usuario.nombre + ' ' + pago.usuario.apellido}"></td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#numbers.formatCurrency(pago.montoPagado)}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="'S/ ' + ${#numbers.formatDecimal(pago.montoPagado, 1, 'COMMA', 2, 'POINT')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.metodoPago}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#temporals.format(pago.fechaVenta, 'dd/MM/yyyy HH:mm')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.numeroBoleta}"></td>

@@ -1,90 +1,73 @@
 <!DOCTYPE html>
-<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topito - Productos</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>PlazaChina - Productos</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
-        /* Fuente Inter */
-        body {
-            font-family: 'Inter', sans-serif;
-        }
-        .gradient-bg {
-            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
-        }
         .card-shadow {
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
         }
     </style>
 </head>
-<body class="bg-gray-100 flex flex-col min-h-screen">
-
-    <nav class="bg-white shadow-md p-4 flex justify-between items-center">
-        <div class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">
-            <a href="/bienvenida">Topito</a>
-        </div>
-        <div class="flex items-center space-x-4">
-            <a href="/bienvenida" class="text-gray-700 hover:text-blue-600 font-medium">Inicio</a>
-            <a href="/nosotros" class="text-gray-700 hover:text-blue-600 font-medium">Nosotros</a>
-            <a href="/productos" class="text-blue-600 font-medium border-b-2 border-blue-600">Productos</a>
-            <a href="/logout" class="text-red-600 hover:text-red-800 font-medium">Cerrar Sesión</a>
-            <a href="/carrito" class="relative">
-                <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-blue-600"></i>
-                <span th:if="${carritoCount > 0}" class="absolute top-[-8px] right-[-8px] bg-red-500 text-white text-xs font-semibold rounded-full px-2 py-0.5" th:text="${carritoCount}">0</span>
-            </a>
+<body class="bg-gray-100 min-h-screen flex flex-col">
+    <!-- Barra de navegación -->
+    <nav class="bg-gradient-to-r from-purple-600 to-indigo-600 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <a href="/bienvenida" class="text-white text-2xl font-bold">
+                        <i class="fas fa-store mr-2"></i>PlazaChina
+                    </a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/productos" class="text-white hover:text-gray-200 font-medium">Productos</a>
+                    <a href="/carrito" class="text-white hover:text-gray-200 font-medium relative">
+                        <i class="fas fa-shopping-cart"></i>
+                        <span th:if="${carritoCount > 0}" 
+                              class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center"
+                              th:text="${carritoCount}">0</span>
+                    </a>
+                    <a href="/logout" class="text-white hover:text-gray-200 font-medium">Cerrar Sesión</a>
+                </div>
+            </div>
         </div>
     </nav>
 
-    <main class="flex-grow container mx-auto p-4 md:p-8">
-        <h2 class="text-4xl font-extrabold text-gray-800 text-center mb-10">Nuestra Colección</h2>
-
-        <div class="bg-white p-6 rounded-2xl shadow-lg mb-8">
-            <h3 class="text-2xl font-semibold text-gray-700 mb-4">Filtros y Búsqueda</h3>
-            <form th:action="@{/productos}" method="get" class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
-                <div>
+    <!-- Filtros -->
+    <div class="bg-white shadow-md p-4 mb-6">
+        <div class="max-w-7xl mx-auto">
+            <form action="/productos" method="get" class="flex flex-wrap gap-4 items-end">
+                <div class="flex-1 min-w-[200px]">
                     <label for="categoria" class="block text-sm font-medium text-gray-700 mb-1">Categoría:</label>
-                    <select id="categoria" name="categoria" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Todas</option>
-                        <option th:each="cat : ${categorias}" th:value="${cat}" th:text="${cat}" th:selected="${cat == selectedCategoria}"></option>
+                    <select id="categoria" name="categoria" class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <option value="">Todas las categorías</option>
+                        <option th:each="cat : ${categorias}"
+                                th:value="${cat.name()}"
+                                th:text="${cat.descripcion}"
+                                th:selected="${cat.name() == selectedCategoria}">
+                        </option>
                     </select>
                 </div>
-                <div>
-                    <label for="genero" class="block text-sm font-medium text-gray-700 mb-1">Género:</label>
-                    <select id="genero" name="genero" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Todos</option>
-                        <option value="hombre" th:selected="${'hombre' == selectedGenero}">Hombre</option>
-                        <option value="mujer" th:selected="${'mujer' == selectedGenero}">Mujer</option>
-                        <option value="niño" th:selected="${'niño' == selectedGenero}">Niño</option>
-                        <option value="niña" th:selected="${'niña' == selectedGenero}">Niña</option>
-                    </select>
-                </div>
-                <div>
-                    <label for="talla" class="block text-sm font-medium text-gray-700 mb-1">Talla:</label>
-                    <select id="talla" name="talla" class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                        <option value="">Todas</option>
-                        <option value="S" th:selected="${'S' == selectedTalla}">S</option>
-                        <option value="M" th:selected="${'M' == selectedTalla}">M</option>
-                        <option value="L" th:selected="${'L' == selectedTalla}">L</option>
-                        <option value="XL" th:selected="${'XL' == selectedTalla}">XL</option>
-                    </select>
-                </div>
-                <div class="md:col-span-1">
+                <div class="flex-1 min-w-[200px]">
                     <label for="search" class="block text-sm font-medium text-gray-700 mb-1">Buscar:</label>
-                    <input type="text" id="search" name="search" th:value="${searchTerm}" placeholder="Buscar por nombre o descripción..." class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-blue-500 focus:ring-blue-500 sm:text-sm p-2">
+                    <input type="text" id="search" name="search" th:value="${searchTerm}"
+                           class="w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500"
+                           placeholder="Buscar por nombre, descripción o marca">
                 </div>
-                <div class="md:col-span-4 flex justify-end">
-                    <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-6 rounded-xl transition duration-300 ease-in-out transform hover:scale-105">
-                        <i class="fas fa-filter mr-2"></i> Aplicar Filtros
+                <div>
+                    <button type="submit" class="bg-indigo-600 text-white px-4 py-2 rounded-md hover:bg-indigo-700">
+                        <i class="fas fa-search mr-2"></i>Buscar
                     </button>
-                    <a th:href="@{/productos}" class="ml-4 bg-gray-300 hover:bg-gray-400 text-gray-800 font-bold py-2 px-6 rounded-xl transition duration-300 ease-in-out transform hover:scale-105">
-                        <i class="fas fa-times-circle mr-2"></i> Limpiar Filtros
-                    </a>
                 </div>
             </form>
         </div>
+    </div>
 
+    <!-- Lista de productos -->
+    <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div th:if="${#lists.isEmpty(productos)}" class="text-center text-gray-600 text-xl py-10">
             No se encontraron productos con los criterios de búsqueda.
         </div>
@@ -94,13 +77,14 @@
                      alt="Imagen del producto" class="w-full h-48 object-cover object-center">
                 <div class="p-5">
                     <h3 class="text-xl font-semibold text-gray-800 mb-2" th:text="${producto.nombre}">Nombre del Producto</h3>
-                    <p class="text-gray-600 text-sm mb-3" th:text="${producto.categoria} + ' - ' + ${producto.genero} + ' - Talla: ' + ${producto.talla}">Categoría - Género - Talla</p>
+                    <p class="text-gray-600 text-sm mb-1" th:text="${producto.categoria.descripcion}">Categoría</p>
+                    <p class="text-gray-500 text-sm mb-3" th:text="${producto.marca + ' - ' + producto.unidadMedida}">Marca - Unidad</p>
 
                     <div class="flex items-baseline mb-3">
                         <span th:if="${producto.descuento > 0}" class="text-red-500 font-bold text-lg mr-2"
-                              th:text="${#numbers.formatCurrency(producto.precio * (1 - producto.descuento/100))}">$XX.XX</span>
+                              th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio * (1 - producto.descuento/100), 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                         <span th:classappend="${producto.descuento > 0 ? 'line-through text-gray-500 text-sm' : 'text-blue-700 font-bold text-xl'}"
-                              th:text="${#numbers.formatCurrency(producto.precio)}">$XX.XX</span>
+                              th:text="'S/ ' + ${#numbers.formatDecimal(producto.precio, 1, 'COMMA', 2, 'POINT')}">S/ XX.XX</span>
                         <span th:if="${producto.descuento > 0}" class="ml-2 bg-red-100 text-red-800 text-xs font-semibold px-2.5 py-0.5 rounded-full"
                               th:text="${#numbers.formatDecimal(producto.descuento, 0, 0) + '% OFF'}">XX% OFF</span>
                     </div>
@@ -120,178 +104,43 @@
                                 class="bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-xl cursor-not-allowed opacity-70" disabled>
                             Agotado
                         </button>
-                        <button onclick="showProductDetailsModal(this)"
-                                th:data-id="${producto.id}"
-                                th:data-nombre="${producto.nombre}"
-                                th:data-descripcion="${producto.descripcion}"
-                                th:data-categoria="${producto.categoria}"
-                                th:data-genero="${producto.genero}"
-                                th:data-talla="${producto.talla}"
-                                th:data-precio="${producto.precio}"
-                                th:data-descuento="${producto.descuento}"
-                                th:data-stock="${producto.stock}"
-                                th:data-imagenurl="${producto.imagenUrl}"
-                                th:data-tela="${producto.tela}"
-                                class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-xl transition duration-300 ease-in-out transform hover:scale-105">
-                            Ver más detalles
-                        </button>
                     </div>
                 </div>
             </div>
         </div>
     </main>
 
-    <div id="productDetailsModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden">
-        <div class="bg-white p-8 rounded-2xl shadow-xl max-w-2xl w-full mx-4 relative">
-            <button onclick="hideProductDetailsModal()" class="absolute top-4 right-4 text-gray-500 hover:text-gray-800 text-2xl font-bold">&times;</button>
-            <div class="flex flex-col md:flex-row gap-6">
-                <div class="md:w-1/2">
-                    <img id="modal-imagen" src="https://placehold.co/400x300/E0E0E0/6A11CB?text=Producto" alt="Imagen del producto" class="w-full h-auto rounded-lg object-cover">
-                </div>
-                <div class="md:w-1/2">
-                    <h3 id="modal-nombre" class="text-3xl font-bold text-gray-800 mb-3">Nombre del Producto</h3>
-                    <p class="text-gray-600 mb-2"><strong>Categoría:</strong> <span id="modal-categoria"></span></p>
-                    <p class="text-gray-600 mb-2"><strong>Género:</strong> <span id="modal-genero"></span></p>
-                    <p class="text-gray-600 mb-2"><strong>Talla:</strong> <span id="modal-talla"></span></p>
-                    <p class="text-gray-600 mb-2"><strong>Tela:</strong> <span id="modal-tela"></span></p>
-                    <p id="modal-descripcion" class="text-gray-700 text-base mb-4">Descripción detallada del producto.</p>
-
-                    <div class="flex items-baseline mb-4">
-                        <span id="modal-precio-descuento" class="text-red-500 font-bold text-2xl mr-2 hidden"></span>
-                        <span id="modal-precio-original" class="text-blue-700 font-bold text-2xl"></span>
-                        <span id="modal-descuento-badge" class="ml-2 bg-red-100 text-red-800 text-sm font-semibold px-2.5 py-0.5 rounded-full hidden"></span>
-                    </div>
-
-                    <p id="modal-stock" class="text-sm font-medium"></p>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <div id="messageModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden">
-        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
-            <p id="messageText" class="text-lg font-semibold mb-4"></p>
-            <button onclick="hideMessageModal()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg">Cerrar</button>
-        </div>
-    </div>
-
-    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
-        <p>&copy; 2024 Topito. Todos los derechos reservados.</p>
-    </footer>
-
-    <script>
-        // Función para mostrar el modal de detalles del producto (reutilizado de productos_publicos.html)
-        function showProductDetailsModal(button) {
-            const modal = document.getElementById('productDetailsModal');
-            document.getElementById('modal-nombre').innerText = button.dataset.nombre;
-            document.getElementById('modal-descripcion').innerText = button.dataset.descripcion;
-            document.getElementById('modal-categoria').innerText = button.dataset.categoria;
-            document.getElementById('modal-genero').innerText = button.dataset.genero;
-            document.getElementById('modal-talla').innerText = button.dataset.talla;
-            document.getElementById('modal-tela').innerText = button.dataset.tela;
-
-            const precio = parseFloat(button.dataset.precio);
-            const descuento = parseFloat(button.dataset.descuento);
-            const precioOriginalSpan = document.getElementById('modal-precio-original');
-            const precioDescuentoSpan = document.getElementById('modal-precio-descuento');
-            const descuentoBadge = document.getElementById('modal-descuento-badge');
-
-            if (descuento > 0) {
-                const precioConDescuento = precio * (1 - descuento / 100);
-                precioDescuentoSpan.innerText = `$${precioConDescuento.toFixed(2)}`;
-                precioDescuentoSpan.classList.remove('hidden');
-                precioOriginalSpan.classList.add('line-through', 'text-gray-500', 'text-sm');
-                precioOriginalSpan.classList.remove('text-blue-700', 'text-xl');
-                precioOriginalSpan.innerText = `$${precio.toFixed(2)}`;
-                descuentoBadge.innerText = `${descuento.toFixed(0)}% OFF`;
-                descuentoBadge.classList.remove('hidden');
-            } else {
-                precioDescuentoSpan.classList.add('hidden');
-                precioOriginalSpan.classList.remove('line-through', 'text-gray-500', 'text-lg');
-                precioOriginalSpan.classList.add('text-blue-700', 'text-xl');
-                precioOriginalSpan.innerText = `$${precio.toFixed(2)}`;
-                descuentoBadge.classList.add('hidden');
-            }
-
-            const stock = parseInt(button.dataset.stock);
-            const stockElement = document.getElementById('modal-stock');
-            stockElement.innerText = `Stock: ${stock}`;
-            stockElement.classList.remove('text-green-600', 'text-red-600');
-            stockElement.classList.add(stock > 0 ? 'text-green-600' : 'text-red-600');
-            if (stock === 0) {
-                stockElement.innerText += ' (Agotado)';
-            }
-
-            const imagenUrl = button.dataset.imagenurl;
-            document.getElementById('modal-imagen').src = imagenUrl && imagenUrl !== 'null' ? imagenUrl : 'https://placehold.co/400x300/E0E0E0/6A11CB?text=Producto';
-
-            modal.classList.remove('hidden');
-        }
-
-        // Función para ocultar el modal de detalles
-        function hideProductDetailsModal() {
-            document.getElementById('productDetailsModal').classList.add('hidden');
-        }
-
-        // Cierra el modal si se hace clic fuera de él
-        window.onclick = function(event) {
-            const productModal = document.getElementById('productDetailsModal');
-            const messageModal = document.getElementById('messageModal');
-            if (event.target == productModal) {
-                productModal.classList.add('hidden');
-            }
-            if (event.target == messageModal) {
-                messageModal.classList.add('hidden');
-            }
-        }
-
-        // Funciones para el modal de mensajes
-        function showMessageModal(message, isSuccess = true) {
-            const modal = document.getElementById('messageModal');
-            const messageText = document.getElementById('messageText');
-            messageText.innerText = message;
-            messageText.classList.remove('text-green-700', 'text-red-700');
-            messageText.classList.add(isSuccess ? 'text-green-700' : 'text-red-700');
-            modal.classList.remove('hidden');
-        }
-
-        function hideMessageModal() {
-            document.getElementById('messageModal').classList.add('hidden');
-        }
-
-        // Función para agregar al carrito
-        async function addToCart(button) {
-            const productoId = button.dataset.productoId;
-            try {
-                const response = await fetch('/carrito/agregar', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ productoId: productoId, cantidad: 1 })
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    showMessageModal(data.message, true);
-                    // Actualizar el contador del carrito en la navbar
-                    const carritoCountSpan = document.querySelector('nav .fa-shopping-cart + span');
-                    if (carritoCountSpan) {
-                        carritoCountSpan.innerText = data.carritoCount;
-                        if (data.carritoCount > 0) {
-                            carritoCountSpan.classList.remove('hidden');
-                        } else {
-                            carritoCountSpan.classList.add('hidden');
-                        }
+    <!-- Scripts -->
+    <script th:inline="javascript">
+        function addToCart(button) {
+            const productoId = button.getAttribute('data-producto-id');
+            fetch('/carrito/agregar', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({
+                    productoId: productoId,
+                    cantidad: 1
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // Actualizar el contador del carrito
+                    const carritoCount = document.querySelector('.fa-shopping-cart').nextElementSibling;
+                    if (carritoCount) {
+                        carritoCount.textContent = data.carritoCount;
                     }
+                    alert('Producto agregado al carrito');
                 } else {
-                    const errorData = await response.json();
-                    showMessageModal(errorData.message || 'Error al agregar producto al carrito.', false);
+                    alert(data.message || 'Error al agregar al carrito');
                 }
-            } catch (error) {
-                console.error('Error al agregar al carrito:', error);
-                showMessageModal('Error de conexión. Inténtalo de nuevo.', false);
-            }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error al agregar al carrito');
+            });
         }
     </script>
 </body>
