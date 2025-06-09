@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topito - Inicio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilos personalizados si son necesarios, aunque Tailwind cubre mucho */
+        .gradient-bg {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+        }
+        .btn-primary {
+            @apply px-6 py-3 rounded-xl text-white font-semibold shadow-lg transition duration-300 ease-in-out transform hover:scale-105;
+        }
+        .btn-secondary {
+            @apply px-4 py-2 rounded-xl text-blue-700 font-semibold border-2 border-blue-700 hover:bg-blue-50 transition duration-300 ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <main class="flex-grow flex items-center justify-center p-4">
+        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl text-center max-w-md w-full">
+            <h1 class="text-6xl md:text-7xl font-extrabold text-transparent bg-clip-text gradient-bg mb-8 animate-pulse">
+                Topito
+            </h1>
+            <p class="text-gray-700 text-lg mb-8">
+                Tu destino para la moda.
+            </p>
+            <div class="space-y-4">
+                <a href="/login" class="btn-primary gradient-bg block w-full">
+                    Entrar
+                </a>
+                <a href="/productos-publicos" class="btn-secondary block w-full">
+                    Ver productos disponibles
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2024 Topito. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>

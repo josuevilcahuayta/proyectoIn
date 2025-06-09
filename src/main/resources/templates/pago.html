@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topito - Confirmar Pago</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-md p-4 flex justify-between items-center">
+        <div class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">
+            <a href="/bienvenida">Topito</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="/bienvenida" class="text-gray-700 hover:text-blue-600 font-medium">Inicio</a>
+            <a href="/nosotros" class="text-gray-700 hover:text-blue-600 font-medium">Nosotros</a>
+            <a href="/productos" class="text-gray-700 hover:text-blue-600 font-medium">Productos</a>
+            <a href="/logout" class="text-red-600 hover:text-red-800 font-medium">Cerrar Sesión</a>
+            <a href="/carrito" class="relative">
+                <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-blue-600"></i>
+                <span th:if="${carritoCount > 0}" class="absolute top-[-8px] right-[-8px] bg-red-500 text-white text-xs font-semibold rounded-full px-2 py-0.5" th:text="${carritoCount}">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8">
+        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl text-center max-w-md w-full">
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-8">Confirmar Pago</h2>
+
+            <div th:if="${error}" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                <span class="block sm:inline" th:text="${error}"></span>
+            </div>
+
+            <div class="space-y-4 mb-8 text-left">
+                <p class="text-lg text-gray-700"><strong>Monto Total:</strong> <span class="text-blue-700 font-bold" th:text="${#numbers.formatCurrency(totalPagar)}">$0.00</span></p>
+                <p class="text-lg text-gray-700"><strong>Método de Pago:</strong> <span class="font-medium" th:text="${metodoPago}"></span></p>
+                <p class="text-lg text-gray-700"><strong>Número de Boleta:</strong> <span class="font-medium" th:text="${numeroBoleta}"></span></p>
+            </div>
+
+            <form th:action="@{/pago/confirmar}" method="post">
+                <input type="hidden" name="metodoPago" th:value="${metodoPago}" />
+                <input type="hidden" name="totalPagar" th:value="${totalPagar}" />
+                <input type="hidden" name="numeroBoleta" th:value="${numeroBoleta}" />
+                <button type="submit" class="gradient-bg text-white font-bold py-3 px-6 rounded-xl w-full shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-check-circle mr-2"></i> Confirmar y Realizar Pago
+                </button>
+            </form>
+
+            <a href="/carrito" class="inline-block mt-6 text-blue-600 hover:underline font-semibold">
+                <i class="fas fa-arrow-left mr-2"></i> Volver al Carrito
+            </a>
+        </div>
+    </main>
+
+    <div id="messageModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-lg text-center">
+            <p id="messageText" class="text-lg font-semibold mb-4"></p>
+            <button onclick="hideMessageModal()" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-2 px-4 rounded-lg">Cerrar</button>
+        </div>
+    </div>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2024 Topito. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Funciones para el modal de mensajes (reutilizadas)
+        function showMessageModal(message, isSuccess = true) {
+            const modal = document.getElementById('messageModal');
+            const messageText = document.getElementById('messageText');
+            messageText.innerText = message;
+            messageText.classList.remove('text-green-700', 'text-red-700');
+            messageText.classList.add(isSuccess ? 'text-green-700' : 'text-red-700');
+            modal.classList.remove('hidden');
+        }
+
+        function hideMessageModal() {
+            document.getElementById('messageModal').classList.add('hidden');
+        }
+
+        // Cierra el modal si se hace clic fuera de él
+        window.onclick = function(event) {
+            const messageModal = document.getElementById('messageModal');
+            if (event.target == messageModal) {
+                messageModal.classList.add('hidden');
+            }
+        }
+
+        // Si hay un mensaje flash de éxito o error, mostrarlo
+        window.onload = function() {
+            const successMessage = "[[${success}]]"; // Thymeleaf para obtener el flash attribute
+            const errorMessage = "[[${error}]]";
+
+            if (successMessage && successMessage !== '') {
+                showMessageModal(successMessage, true);
+            } else if (errorMessage && errorMessage !== '') {
+                showMessageModal(errorMessage, false);
+            }
+        };
+    </script>
+</body>
+</html>

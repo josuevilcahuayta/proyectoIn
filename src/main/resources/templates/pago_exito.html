@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Topito - Pago Exitoso</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Fuente Inter */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .gradient-bg {
+            background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col min-h-screen">
+
+    <nav class="bg-white shadow-md p-4 flex justify-between items-center">
+        <div class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-blue-500">
+            <a href="/bienvenida">Topito</a>
+        </div>
+        <div class="flex items-center space-x-4">
+            <a href="/bienvenida" class="text-gray-700 hover:text-blue-600 font-medium">Inicio</a>
+            <a href="/nosotros" class="text-gray-700 hover:text-blue-600 font-medium">Nosotros</a>
+            <a href="/productos" class="text-gray-700 hover:text-blue-600 font-medium">Productos</a>
+            <a href="/logout" class="text-red-600 hover:text-red-800 font-medium">Cerrar Sesión</a>
+            <a href="/carrito" class="relative">
+                <i class="fas fa-shopping-cart text-xl text-gray-700 hover:text-blue-600"></i>
+                <span th:if="${carritoCount > 0}" class="absolute top-[-8px] right-[-8px] bg-red-500 text-white text-xs font-semibold rounded-full px-2 py-0.5" th:text="${carritoCount}">0</span>
+            </a>
+        </div>
+    </nav>
+
+    <main class="flex-grow flex items-center justify-center p-4 md:p-8">
+        <div class="bg-white p-8 md:p-12 rounded-2xl shadow-xl text-center max-w-md w-full">
+            <div class="text-green-500 text-6xl mb-6">
+                <i class="fas fa-check-circle animate-bounce"></i>
+            </div>
+            <h2 class="text-4xl font-extrabold text-gray-800 mb-4">¡Pago Exitoso!</h2>
+            <p class="text-gray-700 text-lg mb-6">
+                Tu compra ha sido procesada con éxito.
+            </p>
+            <p th:if="${numeroBoleta}" class="text-gray-600 text-md mb-8">
+                Número de Boleta: <span class="font-semibold text-blue-700" th:text="${numeroBoleta}"></span>
+            </p>
+            <div class="space-y-4">
+                <a href="/bienvenida" class="gradient-bg text-white font-bold py-3 px-6 rounded-xl w-full block shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-home mr-2"></i> Volver al Inicio
+                </a>
+                <a href="/productos" class="bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-xl w-full block shadow-lg transition duration-300 ease-in-out transform hover:scale-105">
+                    <i class="fas fa-box-open mr-2"></i> Seguir Comprando
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-gray-800 text-white text-center p-4 mt-8">
+        <p>&copy; 2024 Topito. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
