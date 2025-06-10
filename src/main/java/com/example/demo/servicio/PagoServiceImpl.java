@@ -41,6 +41,7 @@ public class PagoServiceImpl implements PagoService {
     @Override
     @Transactional
     public Pago procesarPago(Usuario usuario, Pago.MetodoPago metodoPago, BigDecimal totalPagar, String numeroBoleta, List<Carrito> carritoItems) {
+        System.out.println("Procesando pago para usuario: " + usuario.getCorreo());
         if (carritoItems.isEmpty()) {
             throw new RuntimeException("El carrito está vacío, no se puede procesar el pago.");
         }

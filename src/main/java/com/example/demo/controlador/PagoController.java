@@ -118,7 +118,7 @@ public class PagoController {
             pagoService.procesarPago(usuarioAutenticado, metodoPagoEnum, totalPagar, numeroBoleta, carritoItems);
 
             redirectAttributes.addFlashAttribute("numeroBoleta", numeroBoleta); // Pasar la boleta a la página de éxito
-            return "redirect:/pago/exito"; // Redirigir a la nueva página de éxito de pago
+            return "redirect:/pago_exitoso"; // Redirigir a la nueva página de éxito de pago
         } catch (RuntimeException e) { // Este catch ya maneja IllegalArgumentException
             System.err.println("Error al procesar el pago: " + e.getMessage());
             redirectAttributes.addFlashAttribute("error", "Error al procesar el pago: " + e.getMessage());
@@ -135,7 +135,7 @@ public class PagoController {
      * @param numeroBoleta El número de boleta de la transacción exitosa (viene como flash attribute).
      * @return El nombre de la plantilla Thymeleaf para la página de éxito de pago.
      */
-    @GetMapping("/pago/exito")
+    @GetMapping("/pago_exitoso")
     public String showPaymentSuccess(Model model, HttpSession session, @ModelAttribute("numeroBoleta") String numeroBoleta) {
         Usuario usuarioAutenticado = (Usuario) session.getAttribute("usuarioAutenticado");
         if (usuarioAutenticado == null) {
@@ -143,6 +143,6 @@ public class PagoController {
         }
         model.addAttribute("numeroBoleta", numeroBoleta);
         model.addAttribute("carritoCount", carritoService.countItemsInCarrito(usuarioAutenticado));
-        return "pago_exito";
+        return "pago_exitoso";
     }
 }

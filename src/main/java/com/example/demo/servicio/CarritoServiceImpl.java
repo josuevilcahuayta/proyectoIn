@@ -105,6 +105,7 @@ public class CarritoServiceImpl implements CarritoService {
      */
     @Override
     public void limpiarCarrito(Usuario usuario) {
+        System.out.println("Limpiando carrito para usuario: " + usuario.getCorreo());
         List<Carrito> items = carritoRepository.findByUsuario(usuario);
         carritoRepository.deleteAll(items);
     }

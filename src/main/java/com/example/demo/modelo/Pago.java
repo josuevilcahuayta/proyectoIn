@@ -44,7 +44,10 @@ public class Pago {
     public enum MetodoPago {
         tarjeta,
         efectivo,
-        transferencia
+        transferencia,
+        yape,
+        plin,
+        paypal
     }
 
     public enum EstadoPago {
