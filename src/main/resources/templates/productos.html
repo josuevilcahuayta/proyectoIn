@@ -55,6 +55,15 @@
 </head>
 <body class="bg-[#f7f8fa] min-h-screen flex flex-col">
 
+    <!-- Notificación personalizada (parte superior) -->
+    <div id="notificacion-carrito" class="fixed top-6 left-1/2 transform -translate-x-1/2 z-50 hidden w-auto max-w-xs">
+        <div class="bg-green-500 text-white px-3 py-2 rounded-lg shadow-lg flex items-center gap-3 animate-fade-in">
+            <i class="bi bi-check-circle-fill text-2xl"></i>
+            <span id="notificacion-mensaje">Producto agregado al carrito</span>
+            <button onclick="ocultarNotificacion()" class="ml-4 text-white hover:text-gray-200 text-xl font-bold">&times;</button>
+        </div>
+    </div>
+
     <!-- Header degradado -->
     <header class="header-gradient py-14 text-center mb-8">
         <h1 class="text-4xl md:text-5xl font-extrabold text-white flex items-center justify-center gap-3 drop-shadow-lg">
@@ -157,14 +166,6 @@
                                 class="bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-xl cursor-not-allowed opacity-70 w-full flex items-center justify-center gap-2" disabled>
                             <i class="bi bi-x-circle"></i> Agotado
                         </button>
-                        <!-- Notificación personalizada -->
-                        <div id="notificacion-carrito" class="fixed bottom-6 right-6 z-50 hidden">
-                            <div class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 animate-fade-in">
-                                <i class="bi bi-check-circle-fill text-2xl"></i>
-                                <span id="notificacion-mensaje">Producto agregado al carrito</span>
-                                <button onclick="ocultarNotificacion()" class="ml-4 text-white hover:text-gray-200 text-xl font-bold">&times;</button>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
