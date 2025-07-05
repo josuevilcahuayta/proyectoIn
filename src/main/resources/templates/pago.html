@@ -58,6 +58,85 @@
                 <p class="text-lg text-gray-700"><strong>Número de Boleta:</strong> <span class="font-medium" th:text="${numeroBoleta}"></span></p>
             </div>
 
+            <!-- Pasarela de pago mejorada -->
+            <div class="mb-8">
+                <!-- Mensaje de error si la pasarela falló -->
+                <div th:if="${resultadoPasarela != null and !resultadoPasarela.exitoso}" class="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mb-6" role="alert">
+                    <span class="block sm:inline" th:text="${resultadoPasarela.mensaje}"></span>
+                </div>
+
+                <!-- Yape -->
+                <div th:if="${metodoPago == 'yape' and resultadoPasarela != null and resultadoPasarela.exitoso}" class="flex flex-col items-center gap-3">
+                    <div class="bg-purple-50 p-6 rounded-xl border-2 border-purple-200">
+                        <div class="flex items-center justify-center mb-4">
+                            <img src="https://images.seeklogo.com/logo-png/38/1/yape-logo-png_seeklogo-381640.png" alt="Yape Logo" class="h-8 object-contain">
+                        </div>
+                        <div class="qr-container bg-white p-4 rounded-lg border-2 border-purple-300 mb-4">
+                            <img th:src="${resultadoPasarela.qrCode}" alt="QR Yape" class="w-48 h-48 mx-auto">
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">Escanea el código QR con tu app <span class="font-bold text-purple-600">Yape</span></p>
+                        <div class="bg-purple-100 text-purple-800 px-4 py-3 rounded-lg font-bold text-center">
+                            <div class="text-sm text-purple-600 mb-1">Número de teléfono:</div>
+                            <div class="text-lg" th:text="${resultadoPasarela.numeroTelefono}">999 999 999</div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-sm text-gray-600 mb-1">Referencia:</div>
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded" th:text="${resultadoPasarela.referencia}"></div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-sm text-gray-600 mb-1">Monto:</div>
+                            <div class="font-bold text-lg text-purple-700" th:text="'S/ ' + ${#numbers.formatDecimal(resultadoPasarela.monto, 1, 'COMMA', 2, 'POINT')}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Plin -->
+                <div th:if="${metodoPago == 'plin' and resultadoPasarela != null and resultadoPasarela.exitoso}" class="flex flex-col items-center gap-3">
+                    <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200">
+                        <div class="flex items-center justify-center mb-4">
+                            <img src="https://tse4.mm.bing.net/th/id/OIP.Wpbss6VhwGRy_X2G6GstRAHaHa?r=0&w=600&h=600&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Plin Logo" class="h-8 object-contain">
+                        </div>
+                        <div class="qr-container bg-white p-4 rounded-lg border-2 border-blue-300 mb-4">
+                            <img th:src="${resultadoPasarela.qrCode}" alt="QR Plin" class="w-48 h-48 mx-auto">
+                        </div>
+                        <p class="text-gray-700 text-center mb-3">Escanea el código QR con tu app <span class="font-bold text-blue-600">Plin</span></p>
+                        <div class="bg-blue-100 text-blue-800 px-4 py-3 rounded-lg font-bold text-center">
+                            <div class="text-sm text-blue-600 mb-1">Número de teléfono:</div>
+                            <div class="text-lg" th:text="${resultadoPasarela.numeroTelefono}">999 999 999</div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-sm text-gray-600 mb-1">Referencia:</div>
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded" th:text="${resultadoPasarela.referencia}"></div>
+                        </div>
+                        <div class="mt-3 text-center">
+                            <div class="text-sm text-gray-600 mb-1">Monto:</div>
+                            <div class="font-bold text-lg text-blue-700" th:text="'S/ ' + ${#numbers.formatDecimal(resultadoPasarela.monto, 1, 'COMMA', 2, 'POINT')}"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- PayPal -->
+                <div th:if="${metodoPago == 'paypal' and resultadoPasarela != null and resultadoPasarela.exitoso}" class="flex flex-col items-center gap-3">
+                    <div class="bg-blue-50 p-6 rounded-xl border-2 border-blue-200">
+                        <div class="flex items-center justify-center mb-4">
+                            <img src="https://www.paypalobjects.com/webstatic/mktg/logo/pp_cc_mark_37x23.jpg" alt="PayPal Logo" class="h-8 object-contain">
+                        </div>
+                        <p class="text-gray-700 text-center mb-4">Serás redirigido a <span class="font-bold text-blue-700">PayPal</span> para completar tu pago de forma segura.</p>
+                        <div class="bg-blue-100 text-blue-800 px-4 py-3 rounded-lg font-bold text-center mb-4">
+                            <div class="text-sm text-blue-600 mb-1">Monto a pagar:</div>
+                            <div class="text-lg" th:text="'S/ ' + ${#numbers.formatDecimal(resultadoPasarela.monto, 1, 'COMMA', 2, 'POINT')}"></div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-sm text-gray-600 mb-1">Referencia:</div>
+                            <div class="font-mono text-sm bg-gray-100 px-2 py-1 rounded" th:text="${resultadoPasarela.referencia}"></div>
+                        </div>
+                        <a th:href="${resultadoPasarela.paypalUrl}" target="_blank" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-6 rounded-xl w-full text-center transition duration-300 ease-in-out transform hover:scale-105">
+                            <i class="bi bi-box-arrow-up-right mr-2"></i> Ir a PayPal
+                        </a>
+                    </div>
+                </div>
+            </div>
+
             <form th:action="@{/pago/confirmar}" method="post">
                 <input type="hidden" name="metodoPago" th:value="${metodoPago}" />
                 <input type="hidden" name="totalPagar" th:value="${totalPagar}" />
@@ -72,6 +151,97 @@
             </a>
         </div>
     </main>
+
+    <!-- Modal de verificación de pago -->
+    <div id="verificacionModal" class="fixed inset-0 bg-gray-800 bg-opacity-75 flex items-center justify-center z-50 hidden">
+        <div class="bg-white p-6 rounded-lg shadow-lg text-center max-w-md w-full mx-4">
+            <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-orange-500 mx-auto mb-4"></div>
+            <h3 class="text-lg font-semibold text-gray-800 mb-2">Verificando pago...</h3>
+            <p class="text-gray-600 text-sm">Por favor espera mientras verificamos tu pago</p>
+        </div>
+    </div>
+
+    <script th:inline="javascript">
+        // Variables del servidor
+        const metodoPago = /*[[${metodoPago}]]*/ '';
+        const numeroBoleta = /*[[${numeroBoleta}]]*/ '';
+        const totalPagar = /*[[${totalPagar}]]*/ 0;
+        
+        let verificacionInterval;
+        let intentosVerificacion = 0;
+        const maxIntentos = 30; // 5 minutos (30 * 10 segundos)
+
+        // Función para mostrar el modal de verificación
+        function mostrarVerificacion() {
+            document.getElementById('verificacionModal').classList.remove('hidden');
+        }
+
+        // Función para ocultar el modal de verificación
+        function ocultarVerificacion() {
+            document.getElementById('verificacionModal').classList.add('hidden');
+        }
+
+        // Función para verificar el estado del pago
+        async function verificarEstadoPago() {
+            try {
+                const formData = new FormData();
+                formData.append('referencia', numeroBoleta);
+                formData.append('metodoPago', metodoPago);
+
+                const response = await fetch('/api/pago/verificar', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    
+                    if (data.exitoso && data.pagoConfirmado) {
+                        // Pago confirmado, redirigir a página de éxito
+                        clearInterval(verificacionInterval);
+                        ocultarVerificacion();
+                        window.location.href = '/pago_exitoso';
+                        return;
+                    }
+                }
+                
+                intentosVerificacion++;
+                if (intentosVerificacion >= maxIntentos) {
+                    clearInterval(verificacionInterval);
+                    ocultarVerificacion();
+                    alert('No se pudo verificar el pago. Por favor, contacta al soporte.');
+                }
+                
+            } catch (error) {
+                console.error('Error al verificar pago:', error);
+                intentosVerificacion++;
+                if (intentosVerificacion >= maxIntentos) {
+                    clearInterval(verificacionInterval);
+                    ocultarVerificacion();
+                    alert('Error de conexión. Por favor, intenta de nuevo.');
+                }
+            }
+        }
+
+        // Iniciar verificación automática para Yape y Plin
+        if (metodoPago === 'yape' || metodoPago === 'plin') {
+            // Esperar 30 segundos antes de empezar a verificar
+            setTimeout(() => {
+                mostrarVerificacion();
+                verificacionInterval = setInterval(verificarEstadoPago, 10000); // Verificar cada 10 segundos
+            }, 30000);
+        }
+
+        // Para PayPal, verificar cuando regrese de la página
+        if (metodoPago === 'paypal') {
+            window.addEventListener('focus', () => {
+                setTimeout(() => {
+                    mostrarVerificacion();
+                    verificacionInterval = setInterval(verificarEstadoPago, 10000);
+                }, 5000);
+            });
+        }
+    </script>
 
     <footer class="bg-gray-800 text-white text-center p-4 mt-8">
         <p>&copy; 2024 PlazaChina. Todos los derechos reservados.</p>

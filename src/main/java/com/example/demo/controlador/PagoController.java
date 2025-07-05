@@ -6,6 +6,7 @@ import com.example.demo.modelo.Pago;
 import com.example.demo.modelo.Usuario;
 import com.example.demo.servicio.CarritoService;
 import com.example.demo.servicio.PagoService;
+import com.example.demo.servicio.PasarelaPagoService;
 import jakarta.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -13,11 +14,15 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.ModelAttribute; // Importar ModelAttribute
 
 import java.math.BigDecimal;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID; // Para generar el número de boleta
 
 @Controller
@@ -28,6 +33,9 @@ public class PagoController {
 
     @Autowired
     private PagoService pagoService;
+
+    @Autowired
+    private PasarelaPagoService pasarelaPagoService;
 
     /**
      * Endpoint para mostrar la página de pago con el resumen del pedido.
@@ -73,10 +81,15 @@ public class PagoController {
         // Generar un número de boleta simple (puedes usar una lógica más robusta en producción)
         String numeroBoleta = "BOLETA-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
 
+        // Procesar la pasarela de pago
+        Pago.MetodoPago metodoPagoEnum = Pago.MetodoPago.valueOf(metodo.toLowerCase());
+        Map<String, Object> resultadoPasarela = pasarelaPagoService.procesarPago(metodoPagoEnum, totalConDescuento, numeroBoleta);
+        
         model.addAttribute("totalPagar", totalConDescuento);
         model.addAttribute("metodoPago", metodo);
         model.addAttribute("numeroBoleta", numeroBoleta);
-        model.addAttribute("carritoCount", carritoService.countItemsInCarrito(usuarioAutenticado)); // Para la navbar
+        model.addAttribute("carritoCount", carritoService.countItemsInCarrito(usuarioAutenticado));
+        model.addAttribute("resultadoPasarela", resultadoPasarela);
 
         return "pago"; // Esto buscará src/main/resources/templates/pago.html
     }
