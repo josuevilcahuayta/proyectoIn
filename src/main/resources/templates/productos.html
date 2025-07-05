@@ -157,6 +157,14 @@
                                 class="bg-gray-300 text-gray-700 font-bold py-2 px-4 rounded-xl cursor-not-allowed opacity-70 w-full flex items-center justify-center gap-2" disabled>
                             <i class="bi bi-x-circle"></i> Agotado
                         </button>
+                        <!-- Notificación personalizada -->
+                        <div id="notificacion-carrito" class="fixed bottom-6 right-6 z-50 hidden">
+                            <div class="bg-green-500 text-white px-6 py-3 rounded-lg shadow-lg flex items-center gap-3 animate-fade-in">
+                                <i class="bi bi-check-circle-fill text-2xl"></i>
+                                <span id="notificacion-mensaje">Producto agregado al carrito</span>
+                                <button onclick="ocultarNotificacion()" class="ml-4 text-white hover:text-gray-200 text-xl font-bold">&times;</button>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -240,15 +248,39 @@
                     if (carritoCount) {
                         carritoCount.textContent = data.carritoCount;
                     }
-                    alert('Producto agregado al carrito');
+                    mostrarNotificacion('Producto agregado al carrito');
                 } else {
-                    alert(data.message || 'Error al agregar al carrito');
+                    mostrarNotificacion(data.message || 'Error al agregar al carrito', true);
                 }
             })
             .catch(error => {
                 console.error('Error:', error);
-                alert('Error al agregar al carrito');
+                mostrarNotificacion('Error al agregar al carrito', true);
             });
+        }
+
+        function mostrarNotificacion(mensaje, esError) {
+            const noti = document.getElementById('notificacion-carrito');
+            const notiMsg = document.getElementById('notificacion-mensaje');
+            notiMsg.textContent = mensaje;
+            noti.classList.remove('hidden');
+            const notiBox = noti.querySelector('div');
+            if (esError) {
+                notiBox.classList.remove('bg-green-500');
+                notiBox.classList.add('bg-red-500');
+                notiBox.querySelector('i').className = 'bi bi-x-circle-fill text-2xl';
+            } else {
+                notiBox.classList.remove('bg-red-500');
+                notiBox.classList.add('bg-green-500');
+                notiBox.querySelector('i').className = 'bi bi-check-circle-fill text-2xl';
+            }
+            setTimeout(() => {
+                noti.classList.add('hidden');
+            }, 2500);
+        }
+
+        function ocultarNotificacion() {
+            document.getElementById('notificacion-carrito').classList.add('hidden');
         }
     </script>
 </body>
