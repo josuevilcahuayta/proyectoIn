@@ -11,7 +11,7 @@ public interface CarritoService {
     /**
      * Agrega un producto al carrito de un usuario. Si el producto ya existe en el carrito,
      * aumenta la cantidad.
-     * @param usuario El usuario al que se le agregará el producto.
+     * @param usuario El usuario al que se le agregará el producto0.
      * @param producto El producto a agregar.
      * @param cantidad La cantidad a agregar.
      * @return El objeto Carrito actualizado o recién creado.
