@@ -39,7 +39,7 @@
 
     <nav class="bg-gray-800 shadow-md p-4 flex justify-between items-center text-white">
         <div class="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500">
-            Topito Admin
+            PlazaChina Admin
         </div>
         <div class="flex items-center space-x-4">
             <span class="text-gray-300">Bienvenido, <span sec:authentication="name" th:text="${nombreAdmin}">Admin</span></span>
@@ -165,7 +165,7 @@
     </div>
 
     <footer class="bg-gray-800 text-white text-center p-4 mt-8">
-        <p>&copy; 2025 Topito. Todos los derechos reservados.</p>
+        <p>&copy; 2025 PlazaChina. Todos los derechos reservados.</p>
     </footer>
 
     <script th:inline="javascript">
@@ -234,7 +234,7 @@
                 .range([height, 0]);
 
             svg.append("g")
-                .call(d3.axisLeft(y).tickFormat(d3.format("$,.0f")));
+                .call(d3.axisLeft(y).tickFormat(d => "S/ " + d3.format(",.0f")(d)));
 
             svg.selectAll("mybar")
                 .data(data)
@@ -257,7 +257,7 @@
                 .attr("text-anchor", "middle")
                 .style("font-size", "10px")
                 .style("fill", "#333")
-                .text(d => d3.format("$,.0f")(d.amount));
+                .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
         // Función para dibujar el gráfico de ganancias mensuales (Barras)
@@ -295,7 +295,7 @@
                 .range([height, 0]);
 
             svg.append("g")
-                .call(d3.axisLeft(y).tickFormat(d3.format("$,.0f")));
+                .call(d3.axisLeft(y).tickFormat(d => "S/ " + d3.format(",.0f")(d)));
 
             svg.selectAll("mybar")
                 .data(data)
@@ -318,7 +318,7 @@
                 .attr("text-anchor", "middle")
                 .style("font-size", "10px")
                 .style("fill", "#333")
-                .text(d => d3.format("$,.0f")(d.amount));
+                .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
         // Función para mostrar el modal de detalles de venta
@@ -326,7 +326,7 @@
             const modal = document.getElementById('saleDetailsModal');
             document.getElementById('modal-sale-id').innerText = button.dataset.id;
             document.getElementById('modal-sale-user').innerText = button.dataset.usuario;
-            document.getElementById('modal-sale-amount').innerText = `$${parseFloat(button.dataset.monto).toFixed(2)}`;
+            document.getElementById('modal-sale-amount').innerText = `S/ ${parseFloat(button.dataset.monto).toFixed(2)}`;
             document.getElementById('modal-sale-method').innerText = button.dataset.metodo;
             document.getElementById('modal-sale-date').innerText = button.dataset.fecha;
             document.getElementById('modal-sale-invoice').innerText = button.dataset.boleta;
@@ -350,8 +350,8 @@
                     row.innerHTML = `
                         <td class="px-4 py-2 whitespace-nowrap text-sm font-medium text-gray-900">${detail.producto.nombre}</td>
                         <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">${detail.cantidad}</td>
-                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">$${detail.precioUnitario.toFixed(2)}</td>
-                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">$${(detail.cantidad * detail.precioUnitario).toFixed(2)}</td>
+                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">S/ ${detail.precioUnitario.toFixed(2)}</td>
+                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">S/ ${(detail.cantidad * detail.precioUnitario).toFixed(2)}</td>
                     `;
                     detailsBody.appendChild(row);
                 });
