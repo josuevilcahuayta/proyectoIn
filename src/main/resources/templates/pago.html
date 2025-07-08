@@ -161,91 +161,21 @@
         </div>
     </div>
 
+    <!-- Script externo para la funcionalidad de pago -->
+    <script src="/js/pago.js"></script>
     <script th:inline="javascript">
-        // Variables del servidor
-        const metodoPago = /*[[${metodoPago}]]*/ '';
-        const numeroBoleta = /*[[${numeroBoleta}]]*/ '';
-        const totalPagar = /*[[${totalPagar}]]*/ 0;
-        
-        let verificacionInterval;
-        let intentosVerificacion = 0;
-        const maxIntentos = 30; // 5 minutos (30 * 10 segundos)
-
-        // Función para mostrar el modal de verificación
-        function mostrarVerificacion() {
-            document.getElementById('verificacionModal').classList.remove('hidden');
-        }
-
-        // Función para ocultar el modal de verificación
-        function ocultarVerificacion() {
-            document.getElementById('verificacionModal').classList.add('hidden');
-        }
-
-        // Función para verificar el estado del pago
-        async function verificarEstadoPago() {
-            try {
-                const formData = new FormData();
-                formData.append('referencia', numeroBoleta);
-                formData.append('metodoPago', metodoPago);
-
-                const response = await fetch('/api/pago/verificar', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    
-                    if (data.exitoso && data.pagoConfirmado) {
-                        // Pago confirmado, ejecutar automáticamente el botón de confirmar
-                        clearInterval(verificacionInterval);
-                        ocultarVerificacion();
-                        
-                        // Simular clic en el botón de confirmar
-                        const botonConfirmar = document.querySelector('button[type="submit"]');
-                        if (botonConfirmar) {
-                            botonConfirmar.click();
-                        }
-                        return;
-                    }
-                }
-                
-                intentosVerificacion++;
-                if (intentosVerificacion >= maxIntentos) {
-                    clearInterval(verificacionInterval);
-                    ocultarVerificacion();
-                    alert('No se pudo verificar el pago. Por favor, contacta al soporte.');
-                }
-                
-            } catch (error) {
-                console.error('Error al verificar pago:', error);
-                intentosVerificacion++;
-                if (intentosVerificacion >= maxIntentos) {
-                    clearInterval(verificacionInterval);
-                    ocultarVerificacion();
-                    alert('Error de conexión. Por favor, intenta de nuevo.');
-                }
-            }
-        }
-
-        // Iniciar verificación automática para Yape y Plin
-        if (metodoPago === 'yape' || metodoPago === 'plin') {
-            // Esperar 30 segundos antes de empezar a verificar
-            setTimeout(() => {
-                mostrarVerificacion();
-                verificacionInterval = setInterval(verificarEstadoPago, 5000); // Verificar cada 10 segundos
-            }, 30000);
-        }
-
-        // Para PayPal, verificar cuando regrese de la página
-        if (metodoPago === 'paypal') {
-            window.addEventListener('focus', () => {
-                setTimeout(() => {
-                    mostrarVerificacion();
-                    verificacionInterval = setInterval(verificarEstadoPago, 10000);
-                }, 5000);
-            });
-        }
+        // Inicializar variables del servidor cuando el DOM esté listo
+        document.addEventListener('DOMContentLoaded', function() {
+            const metodoPago = /*[[${metodoPago}]]*/ '';
+            const numeroBoleta = /*[[${numeroBoleta}]]*/ '';
+            const totalPagar = /*[[${totalPagar}]]*/ 0;
+            
+            // Inicializar variables en el archivo JS externo
+            inicializarVariables(metodoPago, numeroBoleta, totalPagar);
+            
+            // Iniciar la verificación automática
+            iniciarVerificacion();
+        });
     </script>
 
     <footer class="bg-gray-800 text-white text-center p-4 mt-8">
