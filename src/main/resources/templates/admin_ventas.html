@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Topito Admin - Gestión de Ventas</title>
+    <title>PlazaChina Admin - Gestión de Ventas</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <script src="https://d3js.org/d3.v7.min.js"></script>
@@ -19,7 +19,7 @@
         }
         .chart-container {
             width: 100%;
-            height: 350px; /* Altura fija para los gráficos */
+            height: 350px;
             background-color: #fff;
             border-radius: 1rem;
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
@@ -94,14 +94,18 @@
                     <tbody class="bg-white divide-y divide-gray-200">
                         <tr th:each="pago : ${ventas}">
                             <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900" th:text="${pago.id}"></td>
-                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.usuario.nombre + ' ' + pago.usuario.apellido}"></td>
+                            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                                <span th:text="${pago.usuario.nombre}"></span>
+                                <span th:text="' ' + ${pago.usuario.apellido}"></span>
+                            </td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="'S/ ' + ${#numbers.formatDecimal(pago.montoPagado, 1, 'COMMA', 2, 'POINT')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.metodoPago}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${#temporals.format(pago.fechaVenta, 'dd/MM/yyyy HH:mm')}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500" th:text="${pago.numeroBoleta}"></td>
                             <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                <span th:classappend="${pago.estado == T(com.example.demo.modelo.Pago.EstadoPago).completado ? 'bg-green-100 text-green-800' : (pago.estado == T(com.example.demo.modelo.Pago.EstadoPago).pendiente ? 'bg-yellow-100 text-yellow-800' : 'bg-red-100 text-red-800')}"
-                                      class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full" th:text="${pago.estado}"></span>
+                                <span th:if="${pago.estado.name() == 'completado'}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-green-100 text-green-800" th:text="${pago.estado}"></span>
+                                <span th:if="${pago.estado.name() == 'pendiente'}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-yellow-100 text-yellow-800" th:text="${pago.estado}"></span>
+                                <span th:if="${pago.estado.name() == 'rechazado'}" class="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-red-100 text-red-800" th:text="${pago.estado}"></span>
                             </td>
                             <td class="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
                                 <button onclick="showSaleDetailsModal(this)"
@@ -112,7 +116,6 @@
                                         th:data-fecha="${#temporals.format(pago.fechaVenta, 'dd/MM/yyyy HH:mm')}"
                                         th:data-boleta="${pago.numeroBoleta}"
                                         th:data-estado="${pago.estado}"
-                                        th:data-detalles="${#uris.escapePath(pago.detallesVenta)}"
                                         class="text-blue-600 hover:text-blue-900">
                                     <i class="fas fa-info-circle"></i> Ver
                                 </button>
@@ -151,7 +154,7 @@
                         </tr>
                     </thead>
                     <tbody id="modal-sale-details-body" class="bg-white divide-y divide-gray-200">
-                        </tbody>
+                    </tbody>
                 </table>
             </div>
         </div>
@@ -170,12 +173,9 @@
 
     <script th:inline="javascript">
         /*<![CDATA[*/
-
-        // Datos para gráficos
         const dailyEarningsData = /*[[${salesByDay}]]*/ {};
         const monthlyEarningsData = /*[[${salesByMonth}]]*/ {};
 
-        // Funciones para el modal de mensajes (reutilizadas)
         function showMessageModal(message, isSuccess = true) {
             const modal = document.getElementById('messageModal');
             const messageText = document.getElementById('messageText');
@@ -189,7 +189,6 @@
             document.getElementById('messageModal').classList.add('hidden');
         }
 
-        // Cierra el modal de mensajes si se hace clic fuera de él
         window.onclick = function(event) {
             const messageModal = document.getElementById('messageModal');
             const saleDetailsModal = document.getElementById('saleDetailsModal');
@@ -201,7 +200,6 @@
             }
         }
 
-        // Función para dibujar el gráfico de ganancias diarias (Barras)
         function drawDailyEarningsChart() {
             const data = Object.entries(dailyEarningsData).map(([date, amount]) => ({
                 date: new Date(date),
@@ -246,7 +244,6 @@
                 .attr("height", d => height - y(d.amount))
                 .attr("fill", "#6a11cb");
 
-            // Añadir etiquetas de valor en las barras
             svg.selectAll(".bar-label")
                 .data(data)
                 .enter()
@@ -260,14 +257,12 @@
                 .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
-        // Función para dibujar el gráfico de ganancias mensuales (Barras)
         function drawMonthlyEarningsChart() {
             const data = Object.entries(monthlyEarningsData).map(([month, amount]) => ({
                 month: parseInt(month),
                 amount: amount
             }));
 
-            // Ordenar por mes
             data.sort((a, b) => a.month - b.month);
 
             const monthNames = ["Ene", "Feb", "Mar", "Abr", "May", "Jun", "Jul", "Ago", "Sep", "Oct", "Nov", "Dic"];
@@ -307,7 +302,6 @@
                 .attr("height", d => height - y(d.amount))
                 .attr("fill", "#2575fc");
 
-            // Añadir etiquetas de valor en las barras
             svg.selectAll(".bar-label")
                 .data(data)
                 .enter()
@@ -321,7 +315,6 @@
                 .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
-        // Función para mostrar el modal de detalles de venta
         function showSaleDetailsModal(button) {
             const modal = document.getElementById('saleDetailsModal');
             document.getElementById('modal-sale-id').innerText = button.dataset.id;
@@ -332,61 +325,21 @@
             document.getElementById('modal-sale-invoice').innerText = button.dataset.boleta;
             document.getElementById('modal-sale-status').innerText = button.dataset.estado;
 
-            const detallesVentaJson = decodeURIComponent(button.dataset.detalles);
-            let detallesVenta = [];
-            try {
-                detallesVenta = JSON.parse(detallesVentaJson);
-            } catch (e) {
-                console.error("Error parsing sale details JSON:", e);
-                // Fallback if parsing fails, maybe fetch details via AJAX
-            }
-
             const detailsBody = document.getElementById('modal-sale-details-body');
-            detailsBody.innerHTML = ''; // Limpiar contenido anterior
-
-            if (detallesVenta && detallesVenta.length > 0) {
-                detallesVenta.forEach(detail => {
-                    const row = document.createElement('tr');
-                    row.innerHTML = `
-                        <td class="px-4 py-2 whitespace-nowrap text-sm font-medium text-gray-900">${detail.producto.nombre}</td>
-                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">${detail.cantidad}</td>
-                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">S/ ${detail.precioUnitario.toFixed(2)}</td>
-                        <td class="px-4 py-2 whitespace-nowrap text-sm text-gray-500">S/ ${(detail.cantidad * detail.precioUnitario).toFixed(2)}</td>
-                    `;
-                    detailsBody.appendChild(row);
-                });
-            } else {
-                const row = document.createElement('tr');
-                row.innerHTML = `<td colspan="4" class="px-4 py-2 text-center text-sm text-gray-500">No hay detalles de productos para esta venta.</td>`;
-                detailsBody.appendChild(row);
-            }
+            detailsBody.innerHTML = '<tr><td colspan="4" class="px-4 py-2 text-center text-sm text-gray-500">Detalles de productos no disponibles.</td></tr>';
 
             modal.classList.remove('hidden');
         }
 
-        // Función para ocultar el modal de detalles de venta
         function hideSaleDetailsModal() {
             document.getElementById('saleDetailsModal').classList.add('hidden');
         }
 
-
-        // Dibujar todos los gráficos al cargar la página
         window.onload = function() {
             drawDailyEarningsChart();
             drawMonthlyEarningsChart();
-
-            // Si hay un mensaje flash de éxito o error, mostrarlo
-            const successMessage = "[[${successMessage}]]";
-            const errorMessage = "[[${errorMessage}]]";
-
-            if (successMessage && successMessage !== '') {
-                showMessageModal(successMessage, true);
-            } else if (errorMessage && errorMessage !== '') {
-                showMessageModal(errorMessage, false);
-            }
         };
 
-        // Redibujar gráficos si la ventana cambia de tamaño (responsivo)
         window.addEventListener('resize', () => {
             d3.select("#dailyEarningsChart").selectAll("*").remove();
             d3.select("#monthlyEarningsChart").selectAll("*").remove();
