@@ -79,7 +79,6 @@
             </div>
         </section>
 
-        <!--
         <section class="mb-10">
             <h2 class="text-3xl font-semibold text-gray-800 mb-6">Últimas Ventas</h2>
             <div class="bg-white p-6 rounded-2xl shadow-lg overflow-x-auto">
@@ -107,7 +106,6 @@
                 </table>
             </div>
         </section>
-        -->
     </main>
 
     <footer class="bg-gray-800 text-white text-center p-4 mt-8">
@@ -154,7 +152,7 @@
                 .range([height, 0]);
 
             svg.append("g")
-                .call(d3.axisLeft(y).tickFormat(d3.format("$,.0f")));
+                .call(d3.axisLeft(y).tickFormat(d => "S/ " + d3.format(",.0f")(d)));
 
             svg.selectAll("mybar")
                 .data(data)
@@ -177,7 +175,7 @@
                 .attr("text-anchor", "middle")
                 .style("font-size", "10px")
                 .style("fill", "#333")
-                .text(d => d3.format("$,.0f")(d.amount));
+                .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
         // Función para dibujar el gráfico de ventas mensuales (Barras)
@@ -215,7 +213,7 @@
                 .range([height, 0]);
 
             svg.append("g")
-                .call(d3.axisLeft(y).tickFormat(d3.format("$,.0f")));
+                .call(d3.axisLeft(y).tickFormat(d => "S/ " + d3.format(",.0f")(d)));
 
             svg.selectAll("mybar")
                 .data(data)
@@ -238,7 +236,7 @@
                 .attr("text-anchor", "middle")
                 .style("font-size", "10px")
                 .style("fill", "#333")
-                .text(d => d3.format("$,.0f")(d.amount));
+                .text(d => "S/ " + d3.format(",.0f")(d.amount));
         }
 
         // Función para dibujar el gráfico de productos más vendidos (Pie Chart)

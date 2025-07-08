@@ -1,6 +1,7 @@
 package com.example.demo.controlador;
 
 import com.example.demo.modelo.Usuario;
+import com.example.demo.modelo.Pago;
 import com.example.demo.servicio.PagoService;
 import com.example.demo.servicio.ProductoService;
 import jakarta.servlet.http.HttpSession;
@@ -47,8 +48,28 @@ public class AdminController {
         model.addAttribute("salesByMonth", salesByMonth);
 
         // Gráfico de Productos Más Vendidos (top 5)
-        List<Object[]> mostSoldProducts = pagoService.getMostSoldProducts(5);
+        List<Object[]> mostSoldProductsRaw = pagoService.getMostSoldProducts(5);
+        // Convertir a formato esperado por el JavaScript
+        List<java.util.Map<String, Object>> mostSoldProducts = mostSoldProductsRaw.stream()
+                .map(row -> {
+                    java.util.Map<String, Object> product = new java.util.HashMap<>();
+                    if (row.length >= 2) {
+                        com.example.demo.modelo.Producto producto = (com.example.demo.modelo.Producto) row[0];
+                        Long cantidad = (Long) row[1];
+                        product.put("nombreProducto", producto.getNombre());
+                        product.put("cantidadVendida", cantidad);
+                    }
+                    return product;
+                })
+                .collect(java.util.stream.Collectors.toList());
         model.addAttribute("mostSoldProducts", mostSoldProducts);
+
+        // Últimas ventas (últimas 10 ventas)
+        List<Pago> ultimasVentas = pagoService.findAllPagos().stream()
+                .sorted((p1, p2) -> p2.getFechaVenta().compareTo(p1.getFechaVenta()))
+                .limit(10)
+                .collect(java.util.stream.Collectors.toList());
+        model.addAttribute("ultimasVentas", ultimasVentas);
 
         return "admin_bienvenida";
     }
